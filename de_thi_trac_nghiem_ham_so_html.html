@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề thi trắc nghiệm: Hàm số</title>
+
+  <!-- MathJax hiển thị công thức toán học -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\(', '\)'], ['$', '$']],
+        displayMath: [['\[', '\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      color: #1e293b;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .score-box {
+      background: white;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 17px;
+    }
+
+    .score-box strong {
+      color: #1d4ed8;
+    }
+
+    .reset-btn {
+      border: none;
+      background: #1d4ed8;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .reset-btn:hover {
+      background: #1e40af;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-left: 7px solid #2563eb;
+    }
+
+    .question-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid #dbeafe;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e293b;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+      font-weight: bold;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      font-weight: bold;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      border-left: 5px solid #1d4ed8;
+      line-height: 1.7;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .answer-label {
+      font-weight: bold;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Đề thi trắc nghiệm: Hàm số</h1>
+    <p>Chủ đề: miền xác định, miền giá trị, hàm chẵn - hàm lẻ, kiểm tra đồ thị hàm số</p>
+  </header>
+
+  <main class="container">
+    <section class="score-box">
+      <div><strong>Tổng số câu:</strong> 15</div>
+      <div><strong>Điểm:</strong> <span id="score">0</span>/15</div>
+      <button class="reset-btn" onclick="resetQuiz()">Làm lại</button>
+    </section>
+
+    <section id="quiz"></section>
+  </main>
+
+  <footer>
+    Bấm vào đáp án để kiểm tra đúng/sai và xem giải thích.
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        question: "Miền xác định của hàm số \(f(x)=\dfrac{1}{x-2}\) là:",
+        options: [
+          "\(\mathbb{R}\)",
+          "\(\mathbb{R}\setminus\{2\}\)",
+          "\(\mathbb{R}\setminus\{-2\}\)",
+          "\((2;+\infty)\)"
+        ],
+        correct: 1,
+        explanation: "Mẫu số phải khác 0 nên \(x-2\ne0\Rightarrow x\ne2\). Vậy miền xác định là \(\mathbb{R}\setminus\{2\}\)."
+      },
+      {
+        question: "Miền xác định của hàm số \(y=\sqrt{x-3}\) là:",
+        options: [
+          "\([3;+\infty)\)",
+          "\((3;+\infty)\)",
+          "\((-\infty;3]\)",
+          "\(\mathbb{R}\)"
+        ],
+        correct: 0,
+        explanation: "Biểu thức dưới căn bậc hai phải không âm: \(x-3\ge0\Rightarrow x\ge3\)."
+      },
+      {
+        question: "Miền xác định của hàm số \(f(x)=\dfrac{\sqrt{x+1}}{x-4}\) là:",
+        options: [
+          "\([-1;+\infty)\)",
+          "\([-1;+\infty)\setminus\{4\}\)",
+          "\((4;+\infty)\)",
+          "\(\mathbb{R}\setminus\{4\}\)"
+        ],
+        correct: 1,
+        explanation: "Điều kiện căn: \(x+1\ge0\Rightarrow x\ge-1\). Điều kiện mẫu: \(x-4\ne0\Rightarrow x\ne4\)."
+      },
+      {
+        question: "Miền xác định của hàm số \(f(x)=\dfrac{1}{\sqrt{x-1}}\) là:",
+        options: [
+          "\([1;+\infty)\)",
+          "\((1;+\infty)\)",
+          "\((-\infty;1)\)",
+          "\(\mathbb{R}\setminus\{1\}\)"
+        ],
+        correct: 1,
+        explanation: "Vì căn nằm ở mẫu nên cần \(x-1>0\), do đó \(x>1\)."
+      },
+      {
+        question: "Miền giá trị của hàm số \(y=x^2\) trên \(\mathbb{R}\) là:",
+        options: [
+          "\(\mathbb{R}\)",
+          "\((0;+\infty)\)",
+          "\([0;+\infty)\)",
+          "\((-\infty;0]\)"
+        ],
+        correct: 2,
+        explanation: "Với mọi \(x\in\mathbb{R}\), ta có \(x^2\ge0\). Giá trị nhỏ nhất là 0 khi \(x=0\)."
+      },
+      {
+        question: "Miền giá trị của hàm số \(y=-x^2+4\) trên \(\mathbb{R}\) là:",
+        options: [
+          "\([4;+\infty)\)",
+          "\((-\infty;4]\)",
+          "\((0;4)\)",
+          "\(\mathbb{R}\)"
+        ],
+        correct: 1,
+        explanation: "Vì \(x^2\ge0\) nên \(-x^2\le0\), suy ra \(y=-x^2+4\le4\). Hàm đạt giá trị lớn nhất là 4."
+      },
+      {
+        question: "Miền giá trị của hàm số \(y=\sqrt{x}+2\) là:",
+        options: [
+          "\([0;+\infty)\)",
+          "\([2;+\infty)\)",
+          "\((2;+\infty)\)",
+          "\(\mathbb{R}\)"
+        ],
+        correct: 1,
+        explanation: "Vì \(\sqrt{x}\ge0\) nên \(\sqrt{x}+2\ge2\). Khi \(x=0\), \(y=2\)."
+      },
+      {
+        question: "Hàm số \(f(x)=x^4-2x^2+1\) là:",
+        options: [
+          "Hàm chẵn",
+          "Hàm lẻ",
+          "Vừa chẵn vừa lẻ",
+          "Không chẵn, không lẻ"
+        ],
+        correct: 0,
+        explanation: "Ta có \(f(-x)=(-x)^4-2(-x)^2+1=x^4-2x^2+1=f(x)\). Vậy hàm số chẵn."
+      },
+      {
+        question: "Hàm số \(f(x)=x^3-5x\) là:",
+        options: [
+          "Hàm chẵn",
+          "Hàm lẻ",
+          "Vừa chẵn vừa lẻ",
+          "Không chẵn, không lẻ"
+        ],
+        correct: 1,
+        explanation: "Ta có \(f(-x)=(-x)^3-5(-x)=-x^3+5x=-f(x)\). Vậy hàm số lẻ."
+      },
+      {
+        question: "Hàm số \(f(x)=x^2+x\) là:",
+        options: [
+          "Hàm chẵn",
+          "Hàm lẻ",
+          "Vừa chẵn vừa lẻ",
+          "Không chẵn, không lẻ"
+        ],
+        correct: 3,
+        explanation: "Ta có \(f(-x)=x^2-x\), không bằng \(f(x)\) và cũng không bằng \(-f(x)\)."
+      },
+      {
+        question: "Hàm số \(f(x)=|x|\) là:",
+        options: [
+          "Hàm chẵn",
+          "Hàm lẻ",
+          "Không chẵn, không lẻ",
+          "Chỉ là hàm lẻ khi \(x>0\)"
+        ],
+        correct: 0,
+        explanation: "Ta có \(f(-x)=|-x|=|x|=f(x)\). Do đó \(f(x)=|x|\) là hàm chẵn."
+      },
+      {
+        question: "Cho hàm số \(f(x)=\dfrac{x}{x^2+1}\). Khẳng định nào đúng?",
+        options: [
+          "Hàm số chẵn",
+          "Hàm số lẻ",
+          "Hàm số không xác định tại \(x=1\)",
+          "Hàm số vừa chẵn vừa lẻ"
+        ],
+        correct: 1,
+        explanation: "Ta có \(f(-x)=\dfrac{-x}{(-x)^2+1}=\dfrac{-x}{x^2+1}=-f(x)\). Vậy hàm số lẻ."
+      },
+      {
+        question: "Đường tròn \(x^2+y^2=4\) có phải là đồ thị của một hàm số \(y=f(x)\) không?",
+        options: [
+          "Có, vì mỗi \(x\) luôn có đúng một \(y\)",
+          "Không, vì có giá trị \(x\) ứng với hai giá trị \(y\)",
+          "Có, vì đường tròn đối xứng qua trục \(Oy\)",
+          "Không, vì đường tròn không cắt trục \(Ox\)"
+        ],
+        correct: 1,
+        explanation: "Ví dụ khi \(x=0\), ta có \(y=2\) hoặc \(y=-2\). Một giá trị \(x\) cho hai giá trị \(y\), nên không phải đồ thị hàm số."
+      },
+      {
+        question: "Đường thẳng đứng \(x=3\) có phải là đồ thị của một hàm số \(y=f(x)\) không?",
+        options: [
+          "Có, vì nó là đường thẳng",
+          "Có, vì \(x\) không đổi",
+          "Không, vì một giá trị \(x\) ứng với vô số giá trị \(y\)",
+          "Không, vì nó không đi qua gốc tọa độ"
+        ],
+        correct: 2,
+        explanation: "Trên đường thẳng \(x=3\), cùng một giá trị \(x\) có thể ứng với rất nhiều giá trị \(y\). Vì vậy không phải đồ thị hàm số."
+      },
+      {
+        question: "Parabol \(y=x^2-1\) có phải là đồ thị của một hàm số không?",
+        options: [
+          "Có, vì mỗi \(x\) xác định duy nhất một \(y\)",
+          "Không, vì có hai giá trị \(x\) cho cùng một \(y\)",
+          "Không, vì parabol không phải đường thẳng",
+          "Có, nhưng chỉ khi \(x>0\)"
+        ],
+        correct: 0,
+        explanation: "Với mỗi giá trị \(x\), công thức \(y=x^2-1\) cho đúng một giá trị \(y\). Do đó đây là đồ thị của một hàm số."
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const scoreSpan = document.getElementById("score");
+    let score = 0;
+    let answered = new Array(questions.length).fill(false);
+
+    function renderQuiz() {
+      quiz.innerHTML = "";
+
+      questions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.innerHTML = `Câu ${index + 1}. ${q.question}`;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        q.options.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.className = "option-btn";
+          button.innerHTML = `${String.fromCharCode(65 + optionIndex)}. ${option}`;
+          button.onclick = () => checkAnswer(index, optionIndex, button);
+          optionsDiv.appendChild(button);
+        });
+
+        const explanation = document.createElement("div");
+        explanation.className = "explanation";
+        explanation.id = `explanation-${index}`;
+        explanation.innerHTML = `
+          <div class="answer-label">Đáp án đúng: ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}</div>
+          <div><strong>Giải thích:</strong> ${q.explanation}</div>
+        `;
+
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        card.appendChild(explanation);
+        quiz.appendChild(card);
+      });
+
+      if (window.MathJax) {
+        MathJax.typesetPromise();
+      }
+    }
+
+    function checkAnswer(questionIndex, selectedIndex, selectedButton) {
+      if (answered[questionIndex]) return;
+      answered[questionIndex] = true;
+
+      const questionCard = selectedButton.closest(".question-card");
+      const buttons = questionCard.querySelectorAll(".option-btn");
+      const correctIndex = questions[questionIndex].correct;
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === correctIndex) {
+          button.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === correctIndex) {
+        score++;
+        scoreSpan.textContent = score;
+      } else {
+        selectedButton.classList.add("wrong");
+      }
+
+      document.getElementById(`explanation-${questionIndex}`).classList.add("show");
+
+      if (window.MathJax) {
+        MathJax.typesetPromise();
+      }
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered = new Array(questions.length).fill(false);
+      scoreSpan.textContent = score;
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
